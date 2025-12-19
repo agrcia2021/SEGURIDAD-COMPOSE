@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+  seguridad:
+    build:
+      context: ./mmmseguridad-microservice-seguridad
+      dockerfile: Dockerfile
+    image: mmmseguridad/seguridad:1.0.0
+    ports:
+      - "8077:8077"
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+
+  web:
+    build:
+      context: ./mmmprestamos-web
+      dockerfile: Dockerfile
+    image: mmmprestamos/mmmprestamosweb:1.0.0
+    ports:
+      - "8887:8887"
+    depends_on:
+      - seguridad
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+      url-microservice-seguridad: http://seguridad:8077/mmmsistemas/microservices/seguridad/v1

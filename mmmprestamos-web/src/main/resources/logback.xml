@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<configuration>
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern><![CDATA[date:%d{yyyy-MM-dd HH:mm:ss}\tthread:%thread\tlevel:%-5level\tlogger:%-48logger{48}\tmsg:%msg%n]]></pattern>
+        </encoder>
+    </appender>
+
+    <!-- Define the log file path -->
+    <property name="LOG_HOME" value="/opt/logs" />
+
+    <!-- Define a DailyRollingFileAppender -->
+    <appender name="DAILY_ROLLING_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_HOME}/mmmprestamos-web.log</file>
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <pattern>
+                %d{dd-MM-yyyy HH:mm:ss.SSS} [%thread] %-5level %logger{36}.%M - %msg%n
+            </pattern>
+        </encoder>
+
+        <!-- Define rolling policy, time-based -->
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_HOME}/mmmprestamos-web.%d{yyyy-MM-dd}.log</fileNamePattern> <!-- Daily log file rotation -->
+            <maxHistory>30</maxHistory> <!-- Keep logs for the last 30 days -->
+        </rollingPolicy>
+
+        <!-- Define the layout of the log -->
+<!--        <layout class="ch.qos.logback.classic.layout.PatternLayout">-->
+<!--            <Pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n</Pattern>-->
+<!--        </layout>-->
+    </appender>
+
+    <!-- Application Loggers -->
+    <logger name="tv.betheltv.sistemas.mmmapoyo">
+        <level value="debug" />
+    </logger>
+    
+    <logger name="org.mybatis">
+        <level value="debug" />
+    </logger>
+
+    <logger name="org.mybatis.spring">
+        <level value="debug" />
+    </logger>
+
+    <logger name="com.ibatis">
+        <level value="debug" />
+    </logger>
+
+    <logger name="org.apache.ibatis">
+        <level value="debug" />
+    </logger>
+
+    <logger name="java.sql">
+        <level value="debug" />
+    </logger>
+    
+    <!-- 3rdparty Loggers -->
+    <logger name="org.springframework.core">
+        <level value="warn" />
+    </logger>
+
+    <logger name="org.springframework.beans">
+        <level value="warn" />
+    </logger>
+
+    <logger name="org.springframework.context">
+        <level value="warn" />
+    </logger>
+
+    <logger name="org.springframework.web">
+        <level value="warn" />
+    </logger>
+
+    <logger name="org.springframework.web.servlet">
+        <level value="info" />
+    </logger>
+
+    <logger
+        name="org.springframework.context.support.PropertySourcesPlaceholderConfigurer">
+        <level value="info" />
+    </logger>
+
+    <logger name="org.springframework.security.core.userdetails">
+        <level value="debug" />
+    </logger>
+
+    <logger
+        name="org.springframework.jdbc.datasource.DataSourceTransactionManager">
+        <level value="debug" />
+    </logger>
+
+    <logger name="jdbc.sqltiming">
+        <level value="debug" />
+    </logger>
+
+    <logger name="net.sf.jasperreports">
+        <level value="trace" />
+    </logger>
+
+    <root>
+        <level value="DEBUG" />
+        <appender-ref ref="STDOUT" />
+        <appender-ref ref="DAILY_ROLLING_FILE" />
+    </root>
+</configuration>

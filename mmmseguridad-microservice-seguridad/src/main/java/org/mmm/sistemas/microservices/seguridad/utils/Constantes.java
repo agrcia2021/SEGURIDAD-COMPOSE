@@ -1,0 +1,43 @@
+package org.mmm.sistemas.microservices.seguridad.utils;
+
+public class Constantes {
+
+    public static final String USUARIO_ACTIVO = "1";
+    public static final String USUARIO_BLOQUEADO = "0";
+
+    public static final String ESTADO_ACTIVO = "A";
+    public static final String ESTADO_INACTIVO = "I";
+
+    public static final String SECURITY_USUARIO_BLOQUEADO = "El usuario se encuentra bloqueado";
+    public static final String SECURITY_USUARIO_NO_ENCONTRADO = "Usuario no encontrado";
+    public static final String SECURITY_USUARIO_ACCESO_INVALIDO = "Usuario y/o contraseña incorrectos";
+    public static final String SECURITY_USUARIO_LOGIN_EXITOSO = "Login exitoso";
+    public static final String SECURITY_USUARIO_LOGOUT_EXITOSO = "Logout exitoso";
+
+
+    //ACCION AUDITORIA
+    public static final String AUDITORIA_ACCION_REGISTRO_USUARIO = "REGISTRO DE USUARIO EN SISTEMA";
+    public static final String AUDITORIA_ACCION_ACTUALIZACION_USUARIO = "ACTUALIZACION DE DATOS DE USUARIO EN SISTEMA";
+    public static final String AUDITORIA_ACCION_ELIMINACION_USUARIO = "ELIMINACION DE USUARIO EN SISTEMA";
+    public static final String AUDITORIA_ACCION_CAMBIO_CONTRASENA = "CAMBIO DE CONTRASENA DE USUARIO EN SISTEMA";
+    public static final String AUDITORIA_ACCION_CONSULTA_USUARIO = "CONSULTA DE USUARIO";
+    public static final String AUDITORIA_ACCION_BUSQUEDA_USUARIOS = "BUSQUEDA DE USUARIOS";
+
+    public static final String AUDITORIA_ACCION_LOGIN_USUARIO = "LOGIN DE USUARIO EN SISTEMA";
+    public static final String AUDITORIA_ACCION_LOGOUT_USUARIO = "CIERRE DE SESION DE USUARIO EN SISTEMA";
+
+    //DETALLE AUDITORIA
+    public static final String AUDITORIA_DETALLE_REGISTRO_USUARIO = "REGISTRO DE USUARIO EN TABLAS DEL SISTEMA DE SEGURIDAD";
+    public static final String AUDITORIA_DETALLE_ACTUALIZACION_USUARIO = "ACTUALIZACION DE DATOS DEL USUARIO EN TABLAS DEL SISTEMA DE SEGURIDAD";
+    public static final String AUDITORIA_DETALLE_ELIMINACION_USUARIO = "ELIMINACION DE USUARIO EN EL SISTEMA DE SEGURIDAD";
+    public static final String AUDITORIA_DETALLE_CAMBIO_CONTRASENA = "CAMBIO DE CONTRASENA DE USUARIO EN EL SISTEMA DE SEGURIDAD";
+    public static final String AUDITORIA_DETALLE_CONSULTA_USUARIO = "CONSULTA EN TABLA USUARIOS DEL SISTEMA DE SEGURIDAD";
+    public static final String AUDITORIA_DETALLE_BUSQUEDA_USUARIOS = "BUSQUEDA EN TABLA USUARIOS DEL SISTEMA DE SEGURIDAD";
+
+    public static final String AUDITORIA_DETALLE_LOGIN_USUARIO = "LOGIN EXITOSO DE USUARIO EN SISTEMA";
+    public static final String AUDITORIA_DETALLE_LOGOUT_USUARIO = "CIERRE DE SESION EXITOSO DE USUARIO EN SISTEMA";
+    public static final String AUDITORIA_DETALLE_LOGOUT_EXPIRED_USUARIO = "CIERRE DE SESION EXITOSO DE USUARIO EN SISTEMA POR EXPIRACION DE SESSION";
+
+
+    public static final String PARAM_TIPO_DETALLE = "D";
+}

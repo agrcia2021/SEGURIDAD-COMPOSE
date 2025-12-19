@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="layout/main">
+
+<head>
+	<!-- Required meta tags -->
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<title>Inicio</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+	<div id="content">
+		<div class="row">
+			<div class="col-xs-12 col-sm-6 col-md-6">
+				<h1 class="page-title txt-color-blueDark">
+					<ion-icon name="share-outline" style="font-size: 36px;"></ion-icon>
+					Inicio
+				</h1>
+			</div>
+			
+			<div class="col-xs-12 col-sm-6 col-md-6">
+				<!-- sparks -->
+				<ul id="sparks">
+				</ul>
+				<!-- end sparks -->
+			</div>
+		</div>
+		<section id="widget-grid" class="">
+			<div class="row">
+				<article class="col-sm-12">
+                    <div class="alert alert-dark  d-flex align-items-center" role="alert">
+                        <div>
+                            <i class="fa-fw fa fa-check"></i>
+                            <strong>  Bienvenido <span th:text="${usuario.nombres + ' ' + usuario.apellidos}" th:remove="tag"></span> al sistema. </strong>
+                        </div>
+					</div>
+				</article>
+			</div>
+
+			<div class="card border-info">
+				<div class="row g-0">
+
+					<div class="col-md-8">
+						<div class="card-body">
+							<p class="card-text">
+								Bienvenidos al Sistema Web de Prestamos pertenecientes al Movimiento Misionero Mundial en el Per&uacute;.<br><br>
+
+								El sistema web de registro de Prestamos  es una plataforma intuitiva y diseñada para simplificar el seguimiento de los prestamos de las iglesias pertenecientes a la organización.
+								Con una interfaz amigable, permite a los usuarios registrar fácilmente cada ingreso y gasto de manera general. Además, ofrece la capacidad de adjuntar recibos o facturas digitales para mantener un registro preciso de las transacciones.<br><br>
+
+								Una de las características destacadas de este sistema es su capacidad para generar reportes. Los usuarios pueden obtener fácilmente análisis detallados de sus ingresos y gastos filtrando datos por período de tiempo.
+								Esto proporciona una visión integral de los patrones de gastos, facilitando la toma de decisiones informadas para optimizar los presupuestos y estrategias financieras.<br><br>
+
+								Además, la seguridad y privacidad son pilares fundamentales en este sistema. Incorpora medidas robustas de cifrado y autenticación para proteger la información confidencial de los usuarios,
+								asegurando que los datos estén resguardados y accesibles únicamente para aquellos con los permisos adecuados.
+							</p>
+
+						</div>
+					</div>
+					<div class="col-md-4 d-flex align-items-center">
+						<img class="img-fluid rounded-start" width="500" height="450" th:src="@{/assets/imagenes/imagen_inicial.png}">
+					</div>
+
+				</div>
+			</div>
+
+
+
+
+
+		</section>
+	</div>
+</div>	
+
+<th:block layout:fragment="styles">
+</th:block>
+
+<th:block layout:fragment="scripts">
+</th:block>
+
+</body>
+</html>

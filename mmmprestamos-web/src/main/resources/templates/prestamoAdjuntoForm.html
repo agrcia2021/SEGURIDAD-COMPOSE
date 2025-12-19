@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<div class="modal modal-dialog-scrollable" id="prestamoAdjuntoModal" th:fragment="prestamoAdjuntoModal"  data-bs-backdrop="static" aria-labelledby="modalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary">
+                <h6 class="modal-title" id="modalLabel">
+                    <span style="font-size: 15px;color: white" id="prestamoAdjuntoModalTitle"  title="Completar los campos del formulario"></span>
+                </h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body" style="padding:13px">
+                <form id="prestamoAdjuntoForm"
+                      method="post"
+                      role="form"
+                      enctype="multipart/form-data"
+                      class="form-horizontal">
+                    <input type="hidden" id="hidPrestamoAdjuntoId" />
+                    <input type="hidden" id="hidPrestamoId" />
+
+                    <fieldset>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Tipo</span>
+                            <select class="form-select" id="parametroIdTipoAdjuntoId"  name="parametroIdTipoAdjuntoId">
+                                <option value="">- SELECCIONAR -</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Observaciones</span>
+                            <textarea  id="observaciones"  name="observaciones"  rows="5" class="form-control text-uppercase" aria-describedby="inputGroup-sizing-default">
+                            </textarea>
+                        </div>
+
+                        <div class="form-group" id="actualizaAdjDiv">
+                            <label class="col-md-2 col-xs-12 control-label" style="color: #0E70CA">&iquest;Desea Adjuntar?</label>
+                            <div class="col-md-7 col-xs-12 inputContainer">
+                                <span class="onoffswitch">
+                                   <input type="checkbox"
+                                          id="actualizarAdjunto"
+                                          name="actualizarAdjunto"
+                                          class="onoffswitch-checkbox" />
+                                   <label class="onoffswitch-label" for="actualizarAdjunto">
+                                   <span class="onoffswitch-inner" data-swchon-text="SI" data-swchoff-text="NO"> </span>
+                                   <span class="onoffswitch-switch"></span>
+                                </label>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div id="adjuntoDiv">
+                            <div class="form-group">
+                                <label class="col-md-3 control-label" style="color: #0E70CA">Archivo Adjunto</label>
+                                <div class="col-md-7 col-xs-12 inputContainer">
+                                    <input id="archivo" type="file" name="archivo" />
+                                </div>
+                            </div>                                                                
+                        </div>
+
+                    </fieldset>
+
+                    <br>
+
+
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="row text-center">
+
+                                <div class="form-group col-md-6">
+                                    <button type="submit" class="btn btn-outline-primary btn-lg" id="btnGrabar">
+                                        <i class="fas fa-check"></i>&nbsp;ACEPTAR&nbsp;
+                                    </button>
+                                </div>
+
+                                <div class="form-group col-md-6">
+                                    <button type="button" class="btn btn-outline-danger btn-lg" data-bs-dismiss="modal">
+                                        <i class="fas fa-backspace"></i>&nbsp;CANCELAR&nbsp;
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+</html>

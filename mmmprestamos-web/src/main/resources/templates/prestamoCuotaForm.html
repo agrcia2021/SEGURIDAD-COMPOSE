@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <div class="modal modal-dialog-scrollable" id="prestamoCuotaModal" th:fragment="prestamoCuotaModal" data-bs-backdrop="static" aria-labelledby="cuotaModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary">
+                    <h6 class="modal-title" id="cuotaModalLabel">
+                        <span style="font-size: 15px;color: white" id="prestamoCuotaModalTitle">EDITAR CUOTA</span>
+                    </h6>
+                    <button type="buttonprestamoCuotaForm" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+    
+                <div class="modal-body" style="padding:13px">
+                    <form id="prestamoCuotaForm"
+                          method="post"
+                          role="form">
+                        <input id="hidUsuarioId" th:value="${#ctx.session.usuario.usuarioId}" hidden="none" />
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Número de Cuota</span>
+                            <input type="text" class="form-control" id="numeroCuota" disabled>  
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Fecha de Vencimiento</span>
+                            <input type="date" class="form-control" id="fechaVencimiento" name="fechaVencimiento">
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Monto de la Cuota</span>
+                            <input type="number" class="form-control" id="montoCuota" name="montoCuota" step="0.01">
+                        </div>
+
+                        <div class="form-actions">
+                            <div class="row">
+                                <div class="row text-center">
+    
+                                    <div class="form-group col-md-6">
+                                            <button type="submit" id="btnGrabar" class="btn btn-outline-primary btn-lg">
+                                                <i class="fas fa-check"></i>&nbsp;ACEPTAR&nbsp;
+                                            </button>
+                                    </div>
+    
+                                    <div class="form-group col-md-6">
+                                            <button type="button" class="btn btn-outline-danger btn-lg" data-bs-dismiss="modal">
+                                                <i class="fas fa-backspace"></i>&nbsp;CANCELAR&nbsp;
+                                            </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+  
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</html>

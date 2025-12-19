@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<div class="page-footer" th:fragment="footer">
+	<div class="row">
+		<div class="col-xs-12 col-sm-6">
+			<span class="txt-color-white">
+				<th:block th:text="${moduloNombre}" th:remove="tag"></th:block>
+				<th:block th:text="${moduloVersion}" th:remove="tag"></th:block>
+				<span class="hidden-xs"> 
+					- M&oacute;dulo Web
+				</span> 
+				&copy;
+				&copy;<th:block th:text="${moduloAnio}" th:remove="tag"></th:block>
+			</span>
+		</div>
+				
+	</div>
+</div>
+
+</html>

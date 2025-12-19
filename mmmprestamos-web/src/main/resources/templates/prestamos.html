@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="layout/main">
+
+<head>
+    <title>Prestamos</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+
+    <div id="content">
+        <div class="row">
+            <!-- Titulo -->
+            <div class="col-xs-12 col-sm-6 col-md-6">
+                <h1 class="page-title txt-color-blueDark">
+                    <ion-icon name="newspaper-outline" style="font-size: 28px;"></ion-icon>
+                    <span  style="font-size: 26px;">Préstamos </span>
+                </h1>
+            </div>
+            <div class="col-xs-12 col-sm-6 col-md-6">
+                <!-- sparks -->
+                <ul id="sparks">
+                </ul>
+                <!-- end sparks -->
+            </div>
+        </div>
+
+        <!-- Contenido -->
+        <div class="row">
+            <article class="col-sm-12">
+                <div id="wid-id-0"
+                     class="jarviswidget jarviswidget-color-teal"
+                     data-widget-editbutton="false"
+                     data-widget-colorbutton="false"
+                     data-widget-deletebutton="false"
+                     data-widget-fullscreenbutton="false"
+                     data-widget-togglebutton="false">
+                    <header>
+                        <span class="widget-icon"> <i class="fa fa-filter"></i> </span>
+                        <h2> Filtros de b&uacute;squeda</h2>
+
+                    </header>
+
+                    <!-- Contenido -->
+
+                    <div>
+                        <div class="jarviswidget-editbox">
+                        </div>
+                        <div class="widget-body no-padding">
+                            <div class="widget-body-toolbar">
+
+                                <form id="prestamosFiltrosForm" class="form-inline">
+                                    <input id="hidUsuarioNombres" th:value="${#ctx.session.usuario.nombres + ' ' + #ctx.session.usuario.apellidos }" hidden="none" />
+                                    <input id="hidUsuarioCodigo" th:value="${#ctx.session.usuario.codigo}" hidden="none" />
+                                    <input id="hidUsuarioId" th:value="${#ctx.session.usuario.usuarioId}" hidden="none" />
+                                    <input id="hidUsuarioTipo" th:value="${#ctx.session.usuario.parametroIdTipoUsuario}" hidden="none" />
+                                    <input id="hidUrlPrestamosMs"  th:value="*{urlPrestamosMs}"  hidden="none" />
+
+                                    <div id="divBusquedaPrestamos">
+                                        <fieldset>
+                                        <div class="row">
+
+                                            <div class="form-group col-md-4">
+                                                <label for="filZona">Zona</label>
+                                                <select class="form-select" id="filZona" name="filZona">
+                                                    <option value="">- SELECCIONAR -</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="form-group col-md-4">
+                                                <label for="filIglesia">Iglesia</label>
+                                                <select class="form-select" id="filIglesia" name="filIglesia">
+                                                    <option value="">- SELECCIONAR -</option>
+                                                </select>
+                                            </div>
+
+
+                                            <div class="form-group bottom col-md-4">
+                                                <label for="btnBuscar" style="color: white">Buscar Prestamos..............................................</label>
+                                                <button type="button" class="btn btn-primary btn-lg" id="btnBuscar" data-bs-toggle="tooltip" title="Buscar Prestamos">
+                                                    <i class="fas fa-search"></i> Buscar
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                    </fieldset>
+                                    </div>
+
+                                </form>
+
+                            </div>
+
+                            <br>
+                            <br>
+                            <div id="divAgregarPrestamo">
+                                <div class="widget-toolbar"  role="menu">
+                                    <button id="agregarPrestamo"  class="btn btn-primary" data-bs-toggle="tooltip" title="Agregar Prestamo">
+                                        <i class="fas fa-plus"></i> Agregar Préstamo
+                                    </button>
+                                </div>
+                                <br>
+                            </div>
+
+                            <br>
+
+                            <div id="divLeyenda" style="display: flex; justify-content: flex-end">
+                                <img width="430" height="80" th:src="@{/assets/imagenes/leyendaPrestamos.png}" >
+                            </div>
+
+                            <br>
+                            <div class="alert alert-success" id="success-alert-listado" role="alert">
+                                <strong>Lista de Pr&eacute;stamos Registrados </strong>
+                            </div>
+
+                            <table id="prestamosTable" th:fragment="prestamosTable" class="table table-stripped table-bordered table-hover width-full">
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </article>
+        </div>
+
+    </div>
+
+    <!-- Modales -->
+
+</div>
+
+<th:block layout:fragment="styles">
+</th:block>
+
+<th:block layout:fragment="scripts">
+    <script th:src="@{/js/pages/prestamos1.js}" src="../static/js/pages/prestamos1.js"></script>
+    <script th:src="@{/js/pages/comun.js}" src="../static/js/pages/comun.js"></script>
+    <script src="http://malsup.github.io/jquery.blockUI.js"></script>
+</th:block>
+
+</body>
+</html>

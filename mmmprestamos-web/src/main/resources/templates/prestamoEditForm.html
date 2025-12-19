@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="layout/main">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Préstamo Solicitado</title>
+    <style>
+        .toggle.ios,
+        .toggle-on.ios,
+        .toggle-off.ios {
+            border-radius: 20rem;
+        }
+        .toggle.ios .toggle-handle {
+            border-radius: 20rem;
+        }
+    </style>
+</head>
+<body>
+
+<div layout:fragment="content">
+            <div id="ribbon">
+                <span class="ribbon-button-alignment">
+                    <span id="refresh" class="btn btn-ribbon">
+                        <i class="fas fa-money-bill"></i>
+                    </span>
+                </span>
+                <ol class="breadcrumb">
+                    <li>Pr&eacute;stamos</li>
+                </ol>
+                <h4>
+                    <a class="btn btn-danger" id="regresarBtn"><span class=".glyphicon .glyphicon-arrow-left"><i class="fas fa fa-reply-all"></i></span> Regresar</a>
+                </h4>
+            </div>
+
+            <br>
+            <div id="content">
+                <div class="row">
+                    <article class="col-sm-12">
+                        <!-- Titulo -->
+                        <div class="col-xs-10 col-sm-10 col-md-10">
+                            <h1 class="page-title txt-color-blueDark">
+                                <ion-icon name="cash-outline" style="font-size: 20px;"></ion-icon>
+                                PRESTAMO SOLICITADO
+                            </h1>
+                            <hr class="solid">
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+
+          <div class="container mt-5">
+              <div class="row justify-content-center">
+                        <div class="col-12 col-md-8 col-lg-9">
+                              <form id="prestamoForm"
+                                    method="post"
+                                    role="form"
+                                    class="form-horizontal"
+                              >                                
+                                <input id="hidUrlPrestamos"  th:value="*{urlPrestamos}"  hidden="none" />
+                                <input id="hidPrestamoId" th:value="*{idPrestamo}" hidden="none" />
+                                  <input id="hidSolicitantePrestamoId"  hidden="none" />
+                                  <input id="hidUsuarioId" th:value="${#ctx.session.usuario.usuarioId}" hidden="none" />
+
+                                <fieldset class="border rounded-3 p-3">
+<!--                                    <fieldset class="border rounded-3 p-3">DATOS GENERALES</legend>-->
+                                    <legend class="float-none w-auto px-3"><span style="color: #002a80">DATOS GENERALES</span></legend>
+                                    <div class="mb-3 row">
+                                        <label for="codigoPrestamo" class="col-sm-4 col-form-label">Código de préstamo</label>
+                                        <div class="col-sm-8">
+                                            <input type="text" class="form-control" id="codigoPrestamo" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3 row">
+                                        <label for="fechaDesembolsoDesc" class="col-sm-4 col-form-label">Fecha de desembolso</label>
+                                        <div class="col-sm-8 inputContainer">
+                                            <input type="date" class="form-control input-sm" id="fechaDesembolsoDesc" name="fechaDesembolsoDesc">
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3 row">
+                                        <label for="fondoPrestamo" class="col-sm-4 col-form-label">Fondo de préstamo</label>
+                                        <div class="col-sm-8">
+                                            <select class="form-select" id="fondoPrestamo" name="fondoPrestamo">
+                                                <option value="">-SELECCIONAR-</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3 row">
+                                        <label for="tipoPrestamo" class="col-sm-4 col-form-label">Tipo de préstamo</label>
+                                        <div class="col-sm-8">
+                                            <select class="form-select" id="tipoPrestamo" name="tipoPrestamo">
+                                                <option value="">-SELECCIONAR-</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div id="divBanco">                                        
+                                        <div class="mb-3 row">
+                                            <label for="banco" class="col-sm-4 col-form-label">Banco</label>
+                                            <div class="col-sm-8">
+                                                <select class="form-select" id="banco" name="banco">
+                                                    <option value="">-SELECCIONAR-</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>                                    
+                                </fieldset>
+                                <br>
+                                <br>
+
+                                <fieldset class="border rounded-3 p-3">
+                                    <legend class="float-none w-auto px-3"><span style="color: #002a80">DATOS DE PRESTAMO</span></legend>
+                                    <div class="form-group mb-3 row">
+                                        <label for="parametroIdTipoMoneda" class="col-sm-4 col-form-label">Moneda</label>
+                                        <div class="col-sm-8">
+                                            <select class="form-select" id="parametroIdTipoMoneda" name="parametroIdTipoMoneda">
+                                                <option value="">-SELECCIONAR-</option>                                               
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div id="divTipoCambio">
+                                            <div class="form-group mb-3 row">
+                                                <label for="tipoCambio" class="col-sm-4 col-form-label">Tipo de Cambio</label>
+                                                <div class="col-sm-8">
+                                                    <input id="tipoCambio"  name="tipoCambio"  type="number" step="0.1"  pattern="^\d+(\.\d{1,2})?$"  maxlength="12"   placeholder="0.00" class="form-control text-uppercase" >
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group mb-3 row">
+                                                <label class="col-sm-4 col-form-label">Monto $</label>
+                                                <div class="col-sm-8">
+                                                    <input id="montoDolares"  name="montoDolares"   type="number" step="0.1" pattern="^\d+(\.\d{1,2})?$" maxlength="12"   placeholder="0.00" class="form-control text-uppercase" >
+                                                </div>
+                                            </div>
+
+                                    </div>
+
+
+                                    <div id="divMontoSoles">
+                                            <div class="form-group mb-3 row">
+                                                <label for="montoSoles" class="col-sm-4 col-form-label">Monto S/</label>
+                                                <div class="col-sm-8">
+                                                    <input id="montoSoles"
+                                                          name="montoSoles"
+                                                           step="0.1" pattern="^\d+(?:\.\d{1,2})?$"
+                                                           type="number"
+                                                           maxlength="12"
+                                                           placeholder="0.00"
+                                                           class="form-control text-uppercase"/>
+                                                </div>
+                                            </div>
+                                    </div>
+
+                                    <div class="form-group mb-3 row">
+                                        <label for="motivo" class="col-sm-4 col-form-label">Motivo</label>
+                                        <div class="col-sm-8">
+                                            <textarea class="form-control text-uppercase" id="motivo" name="motivo" rows="3"></textarea>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                                <br>
+                                <br>
+
+                                  <fieldset class="border rounded-3 p-3">
+                                    <legend class="float-none w-auto px-3"><span style="color: #002a80">DATOS DEL RESPONSABLE</span></legend>
+                                    <div class="form-group mb-3 row">
+                                        <label for="zona" class="col-sm-4 col-form-label">Zona</label>
+                                        <div class="col-sm-8">                                            
+                                            <select class="form-select" id="zona" name="zona">
+                                                <option value="">- SELECCIONAR -</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3 row">
+                                        <label for="congregacion" class="col-sm-4 col-form-label">Congregación</label>
+                                        <div class="col-sm-8">
+                                            <select class="form-select" id="congregacion" name="congregacion">
+                                                <option value="">-SELECCIONAR-</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3 row">
+                                        <label for="solicitantePrestamo" class="col-sm-4 col-form-label">Solicitante de Préstamo</label>
+                                        <div class="col-sm-8">
+                                            <input type="text" class="form-control" id="solicitantePrestamo" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3 row">
+                                        <label for="correo" class="col-sm-4 col-form-label">Correo</label>
+                                        <div class="col-sm-8">
+                                            <input type="email" class="form-control" maxlength=50 id="correo" name="correo">
+                                        </div>
+                                    </div>
+                                    <div class="mb-3 row">
+                                        <label for="telefono" class="col-sm-4 col-form-label">Teléfono</label>
+                                        <div class="col-sm-8">
+                                            <input type="tel" class="form-control" maxlength=9 id="telefono" name="telefono">
+                                        </div>
+                                    </div>
+                                    
+                                    <div id="divAddRepresentante">
+                                        <div class="mb-3 row">
+                                            <label class="col-sm-8 col-form-label">Representantes</label>
+                                            <button id="btnAgregarRepresentante" type="button" class="col-sm-4 btn-success btn-sm">
+                                                <i class="fas fa-plus"></i>Agregar Representante
+                                            </button>
+                                        </div>
+                                    </div> 
+                                    
+                                  <br>
+                                  <div id="divRepresentantesTable">
+                                    <table id="representantesTable" th:fragment="representantesTable" class="table table-stripped table-bordered table-hover width-full">
+                                    </table>
+                                    <br>
+                                  </div> 
+
+                                </fieldset>
+                                <br>                                                              
+                                <br>
+
+                                <fieldset class="border rounded-3 p-3">
+                                    <legend class="float-none w-auto px-3"><span style="color: #002a80">PERSONA DE CONTACTO</span></legend>
+                                    <div class="mb-3 row">
+                                        <label for="nombresApellidosContacto" class="col-sm-4 col-form-label">Nombres y Apellidos</label>
+                                        <div class="col-sm-8">
+                                            <input type="text" class="form-control text-uppercase" id="nombresApellidosContacto" name="nombresApellidosContacto">
+                                        </div>
+                                    </div>
+                                    <div class="mb-3 row">
+                                        <label for="telefonoContacto" class="col-sm-4 col-form-label">Teléfono</label>
+                                        <div class="col-sm-8">
+                                            <input type="tel" class="form-control" id="telefonoContacto" name="telefonoContacto" maxlength="9">
+                                        </div>
+                                    </div>
+                                </fieldset>
+                                  <br>
+                                  <br>
+
+                                  <div id="divCompraDeuda">
+                                      <fieldset class="border rounded-3 p-3">
+                                        <legend class="float-none w-auto px-3"><span style="color: #002a80">COMPRA DE DEUDA</span></legend>
+                                            <div class="form-group input-group mb-3 mt-4">
+                                                <!-- span class="input-group-text">¿Compra Deuda?</span-->
+                                                <label class="form-check-label" for="chkCompraDeuda">¿Compra Deuda?&nbsp;&nbsp;&nbsp;</label>
+                                                <input type="checkbox"  id="chkCompraDeuda" name="chkCompraDeuda"  data-on="Sí" data-off="No"  data-width="50"  data-toggle="toggle" data-style="ios">
+                                            </div>
+
+                                            <div id="divDatosCompraDeuda">
+                                                <div class="mb-3 row">
+                                                    <label for="bancoCD" class="col-sm-4 col-form-label">Banco</label>
+                                                    <div class="col-sm-8">
+                                                        <select class="form-select" id="bancoCD" name="bancoCD">
+                                                            <option value="">-SELECCIONAR-</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-group mb-3 row">
+                                                    <label for="parametroIdTipoMonedaCD" class="col-sm-4 col-form-label">Moneda</label>
+                                                    <div class="col-sm-8">
+                                                        <select class="form-select" disabled id="parametroIdTipoMonedaCD" name="parametroIdTipoMonedaCD">
+                                                            <option value="">-SELECCIONAR-</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-group mb-3 row">
+                                                    <label for="tipoCambioCD" class="col-sm-4 col-form-label">Tipo de Cambio</label>
+                                                    <div class="col-sm-8">
+                                                        <input id="tipoCambioCD"  name="tipoCambioCD"  type="number" step="0.1"  pattern="^\d+(\.\d{1,2})?$"  maxlength="12"   placeholder="0.00" class="form-control text-uppercase" >
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-group mb-3 row">
+                                                    <label class="col-sm-4 col-form-label">Monto restante $</label>
+                                                    <div class="col-sm-8">
+                                                        <input id="montoDolaresCD"  disabled name="montoDolaresCD"   type="number" step="0.1" pattern="^\d+(\.\d{1,2})?$" maxlength="12"   placeholder="0.00" class="form-control text-uppercase" >
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-group mb-3 row">
+                                                    <label class="col-sm-4 col-form-label">Monto restante S/</label>
+                                                    <div class="col-sm-8">
+                                                        <input id="montoSolesCD"  disabled name="montoSolesCD"   type="number" step="0.1" pattern="^\d+(\.\d{1,2})?$" maxlength="12"   placeholder="0.00" class="form-control text-uppercase" >
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                      </fieldset>
+                                  </div>
+                                <br>
+                                <br>
+
+                                  <fieldset class="border rounded-3 p-3">
+                                      <legend class="float-none w-auto px-3"><span style="color: #002a80">ARCHIVOS ADJUNTOS</span></legend>
+                                      <div class="mb-3 row">
+                                          <label class="col-sm-8 col-form-label">&nbsp;</label>
+                                          <button id="btnAgregarAdjunto" type="button" class="col-sm-4 btn-success btn-sm">
+                                              <i class="fas fa-plus"></i>Agregar Adjunto
+                                          </button>
+                                      </div>
+
+                                      <table id="documentosAdjuntosTable" th:fragment="documentosAdjuntosTable" class="table table-stripped table-bordered table-hover width-full">
+                                      </table>
+                                  </fieldset>
+                                  <br>
+                                  <br>
+
+                                  <div class="form-actions">
+                                      <div class="row">
+                                          <div class="row text-center">
+
+                                              <div class="form-group col-md-6">
+                                                  <button type="submit" class="btn btn-outline-primary btn-lg">
+                                                      <i class="fas fa-check"></i>&nbsp;ACEPTAR&nbsp;
+                                                  </button>
+                                              </div>
+
+                                              <div class="form-group col-md-6">
+                                                  <button id="btnCancelar" type="button" class="btn btn-outline-danger btn-lg" data-bs-dismiss="modal">
+                                                      <i class="fas fa-backspace"></i>&nbsp;CANCELAR&nbsp;
+                                                  </button>
+                                              </div>
+                                          </div>
+                                      </div>
+                                  </div>
+
+                                  <br>
+                            </form>
+                        </div>
+              </div>
+            </div>
+
+    <!-- Modales -->
+    <div th:replace="prestamoRepresentanteForm :: prestamoRepresentanteModal"></div>
+    <div th:replace="prestamoAdjuntoForm :: prestamoAdjuntoModal"></div>
+    <div th:replace="previewModal :: previewModal"></div>
+
+</div>
+<!-- end div primcipal -->
+
+<th:block layout:fragment="scripts">
+    <script th:src="@{/js/pages/prestamoEdit1.js}" src="../static/js/pages/prestamoEdit1.js"></script>
+    <script th:src="@{/js/pages/comun.js}" src="../static/js/pages/comun.js"></script>
+<!--    <script th:src="@{/js/main.js}" src="../static/js/main.js"></script>-->
+    <script src="http://malsup.github.io/jquery.blockUI.js"></script>
+</th:block>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="layout/main">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronograma de Préstamo</title>
+    <style>
+        .toggle.ios,
+        .toggle-on.ios,
+        .toggle-off.ios {
+            border-radius: 20rem;
+        }
+        .toggle.ios .toggle-handle {
+            border-radius: 20rem;
+        }
+    </style>
+</head>
+<body>
+
+<div layout:fragment="content">
+            <div id="ribbon">
+                <span class="ribbon-button-alignment">
+                    <span id="refresh" class="btn btn-ribbon">
+                        <i class="fas fa-money-bill"></i>
+                    </span>
+                </span>
+                <ol class="breadcrumb">
+                    <li>Pr&eacute;stamos</li>
+                </ol>
+                <h4>
+                    <a class="btn btn-danger" id="regresarBtn"><span class=".glyphicon .glyphicon-arrow-left"><i class="fas fa fa-reply-all"></i></span> Regresar</a>
+                </h4>
+            </div>
+
+            <br>
+            <div id="content">
+                <div class="row">
+                    <article class="col-sm-12">
+                        <!-- Titulo -->
+                        <div class="col-xs-10 col-sm-10 col-md-10">
+                            <h1 class="page-title txt-color-blueDark">
+                                <ion-icon name="cash-outline" style="font-size: 20px;"></ion-icon>
+                                CRONOGRAMA DE PAGOS / <span id="prestamoCodigoSpan" style="font-size: 20px;" class="page-title txt-color-black"></span>
+                            </h1>
+                            <hr class="solid">
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+
+          <div class="container mt-5">
+              <div class="row justify-content-center">
+                        <div class="col-sm-12 col-md-12 col-lg-12">
+                              <form id="prestamoFiltrosCronogramaForm"
+                                    method="post"
+                                    role="form"
+                                    class="form-horizontal">
+                                                              
+                                <input id="hidUrlPrestamos"  th:value="*{urlPrestamos}"  hidden="none" />
+                                <input id="hidPrestamoId"   th:value="*{idPrestamo}" hidden="none" />
+                                <input id="hidPrestamoCodigo"   th:value="*{codigoPrestamo}" hidden="none" />
+
+                                <br>
+                                <div class="alert alert-success" id="success-alert-listado" role="alert">
+                                    <strong>Lista de Cronogramas Registrados</strong>
+                                </div>
+    
+                                <div class="widget-toolbar"  role="menu">
+                                    <button id="agregarCronograma" type="button" onclick="mostrarAgregarCronogramaModal()" class="btn btn-primary" data-bs-toggle="tooltip" title="Agregar Prestamo">
+                                        <i class="fas fa-plus"></i> Agregar Cronograma
+                                    </button>
+                                </div>
+                                <br>
+
+                                <div id="divSelCronograna">
+                                    <span class="badge bg-info text-dark" id="lblSelPrestamo" style="font-size: 16px;">Seleccione un pr&eacute;stamo</span>
+                                    <button id="btnActualizarListado" type="button"  class="btn btn-success" data-bs-toggle="tooltip">
+                                        <i class="fa fa-refresh" aria-hidden="true"></i>Actualizar Listado
+                                    </button>
+                                </div>
+                                <div id="divCronogramas">
+
+                                    <table id="cronogramaTable" th:fragment="cronogramaTable" class="table table-stripped table-bordered table-hover width-full">
+                                    </table>
+                                </div>
+                                <br>
+
+                               <div id="divBotonesReporte">
+
+                                    <div class="widget-toolbar"  role="menu">
+    <!--                                    <button id="descargarExc" class="btn" style="background-color: purple; color: white;" data-bs-toggle="tooltip">-->
+    <!--                                        <i class="fas fa-download"></i> Descargar Excel-->
+    <!--                                    </button>-->
+
+                                        <button id="descargarPdf" type="button"  onclick="verReporteCronogramaPagosPdf()" class="btn btn-primary" data-bs-toggle="tooltip">
+                                            <i class="fas fa-download"></i> Descargar PDF
+                                        </button>
+                                    </div>
+                                    <br>
+                               </div>
+
+                                  <div id="divCronogramaCuotas">
+                                      <div class="alert alert-info" id="success-alert-listado-cuotas" role="alert">
+                                          <strong id="lblListaCuotas">Lista de Cuotas del Cronograma </strong>
+                                      </div>
+
+                                      <table id="cuotasTable" th:fragment="cuotasTable" class="table table-stripped table-bordered table-hover width-full">
+                                      </table>
+                                  </div>
+
+                              </form>
+                        </div>
+
+              </div>
+            </div>
+
+            <!-- Modales -->
+            <div th:replace="prestamoCronogramaForm :: prestamoCronogramaModal"></div>
+            <div th:replace="prestamoCuotaForm :: prestamoCuotaModal"></div>
+
+</div>
+<!-- end div primcipal -->
+
+<th:block layout:fragment="scripts">
+    <script th:src="@{/js/pages/prestamoCronograma1.js}" src="../static/js/pages/prestamoCronograma1.js"></script>
+    <script th:src="@{/js/pages/comun.js}" src="../static/js/pages/comun.js"></script>
+    <script src="http://malsup.github.io/jquery.blockUI.js"></script>
+</th:block>
+
+
+</body>
+</html>

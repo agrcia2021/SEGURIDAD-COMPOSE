@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<aside id="left-panel" th:fragment="navigation">
+
+	<!-- User info -->
+	<div class="login-info">
+		<span> <!-- User image size is adjusted inside CSS, it should stay as it --> 
+			<a  id="show-shortcut" style="width:100%">
+				<img width="38" height="38"  th:src="@{/assets/imagenes/usuario.gif}" src="../assets/imagenes/usuario.gif"
+					alt="me" 
+					class="online"/>
+				<span>
+<!--					<span th:text="${#ctx.session.usuario.usuario}" style="font-size: 15px;color:black">-->
+					<span th:text="${#ctx.session.usuario.codigo}" style="font-size: 15px;color:black">
+					</span>
+					<br>
+<!--					<small th:text="${#ctx.session.usuario.tipoAlcance}" style="display: block;font-size: 12px">-->
+					<small th:text="PAIS" style="font-size: 12px;color:black">
+					</small>
+				</span>
+			</a> 
+		</span>
+	</div>
+	<!-- end user info -->
+
+	<!-- NAVIGATION : This navigation is also responsive-->
+	<nav>
+		<ul th:with="view = ${#httpServletRequest.getServletPath()}">
+
+			<!-- Opcion Inicio -->
+			<li th:classappend="${#strings.startsWith(view, '/inicio') ? 'active' : ''}">
+				<a th:href="@{/inicio}">
+					<img  width="38" height="38" th:src="@{/assets/imagenes/avance-rapido.gif}">
+					<span style="color: #0c7cd5; font-size: 14px" >INICIO</span>
+				</a>
+			</li>
+
+			<!-- Opcion Informes -->
+			<li th:classappend="${#strings.startsWith(view, '/prestamos') ? 'active' : ''}">
+				<a th:href="@{/prestamos}">
+					<img  width="38" height="38" th:src="@{/assets/imagenes/documento.gif}">
+					<span style="color: #0c7cd5; font-size: 14px" >PRESTAMOS</span>
+				</a>
+			</li>
+
+			<!-- Opcion Reportes -->
+			<li th:classappend="${#strings.startsWith(view, '/reportes') ? 'active' : ''}">
+<!--				<a th:href="@{/reportes}">-->
+					<img  width="38" height="38" th:src="@{/assets/imagenes/informe.gif}">
+					<span style="color: #0c7cd5; font-size: 14px" >REPORTES</span>
+<!--				</a>-->
+			</li>
+
+			<!-- Opcion Mantenimiento -->
+			<div th:if="${#ctx.session.usuario.esAdministrador() }" >
+				<li  th:classappend="${#strings.startsWith(view, '/mantenimiento') ? 'active' : ''}">
+					<a th:href="@{/mantenimiento}">
+						<ion-icon name="construct-outline" style="font-size: 36px;"></ion-icon>
+						<span style="color: #0c7cd5">MANTENIMIENTO</span>
+					</a>
+				</li>
+			</div>
+
+		</ul>
+	</nav>
+
+	<span class="minifyme" data-action="minifyMenu"> 
+		<i class="fa fa-arrow-circle-left hit"></i> 
+	</span>
+
+</aside>
+
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html id="lock-page"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="utf-8"/>
+    <title>Login | <th:block th:text="${moduloNombre}" th:remove="tag"></th:block></title>
+    <meta name="description" content=""/>
+    <meta name="author" content=""/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+
+    <!-- #CSS Links -->
+    <!-- Basic Styles -->
+    <link rel="stylesheet" type="text/css" media="screen" th:href="@{/css/bootstrap.min.css}" href="../static/css/bootstrap.min.css"/>
+    <link rel="stylesheet" type="text/css" media="screen" th:href="@{/css/fontawesome-all.css}" href="../static/css/fontawesome-all.css"/>
+
+    <!-- SmartAdmin Styles : Caution! DO NOT change the order -->
+    <link rel="stylesheet" type="text/css" media="screen" th:href="@{/css/smartadmin-production-plugins.min.css}" href="../static/css/smartadmin-production-plugins.min.css"/>
+    <link rel="stylesheet" type="text/css" media="screen" th:href="@{/css/smartadmin-production.min.css}" href="../static/css/smartadmin-production.min.css"/>
+    <link rel="stylesheet" type="text/css" media="screen" th:href="@{/css/smartadmin-skins.min.css}" href="../static/css/smartadmin-skins.min.css"/>
+
+    <!-- SmartAdmin RTL Support -->
+    <link rel="stylesheet" type="text/css" media="screen" th:href="@{/css/smartadmin-rtl.min.css}" href="../static/css/smartadmin-rtl.min.css"/>
+
+    <!-- page related CSS -->
+    <link rel="stylesheet" type="text/css" media="screen" th:href="@{/css/lockscreen.min.css}" href="../static/css/lockscreen.min.css"/>
+
+    <!-- #FAVICONS -->
+    <!-- 	<link rel="shortcut icon" th:href="@{/img/favicon/favicon-shield.ico}" href="../static/img/favicon/favicon-shield.ico" type="image/x-icon"/> -->
+    <!-- 	<link rel="icon" th:href="@{/img/favicon/favicon-shield.ico}" href="../static/img/favicon/favicon-shield.ico" type="image/x-icon"/> -->
+
+    <!-- #GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css?family=Overpass:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i" rel="stylesheet"/>
+    <link rel="stylesheet" type="text/css" media="screen" th:href="@{/stylesheets/main.css}" href="../static/stylesheets/main.css"/>
+    <!-- BOOTSTRAP 5 CSS -->
+    <link rel="stylesheet" type="text/css" media="screen" th:href="@{/css/bootstrap-5.1.3/css/bootstrap.min.css}" href="../static/css/bootstrap-5.1.3/css/bootstrap.min.css"/>
+
+    <link th:href="@{/css/plugin/sweetalert/sweetalert2.min.css}" href="../static/css/plugin/sweetalert/sweetalert2.min.css" rel="stylesheet"/>
+
+    <!-- Link to Google CDN's jQuery -->
+    <script th:src="@{/js/libs/jquery-3.2.1.min.js}" src="../static/js/libs/jquery-3.2.1.min.js"></script>
+    <script th:src="@{/js/plugin/jquery-blockUI/jquery.blockUI.js}" src="../static/js/plugin/jquery-blockUI/jquery.blockUI.js"></script>
+
+
+</head>
+
+<body th:style="|background-image:url(@{/assets/imagenes/fondosis.png})|">
+
+<div class="container">
+    <div class="col-lg-offset-6 col-lg-4 col-md-offset-5 col-md-4 col-sm-offset-2 col-sm-8">
+        <div class="box_form_g">
+            <div class="box_user_initial sombra color_box" style="left: 0px;">
+                <figure>
+                    <!-- <img th:src="@{/assets/imagenes/logo_mmm.png}" style="width: 150px;"/>-->
+                 </figure>
+
+                 <h3 style="font-size: 19px; margin-bottom: 3px;">&nbsp;&nbsp;SIS CENGIC - PRESTAMOS&nbsp;&nbsp;</h3>
+                 <h4 style="margin: 0; font-size: 16px;">Iniciar sesión</h4>
+
+                 <form id="loginForm" th:action="@{/login}" class=" animated flipInY" method="post">
+
+                     <div class ="form-opt">
+                         <input type="text" name="codigo"   id="codigo" placeholder="Usuario" autofocus="autofocus"/>
+                     </div>
+
+                     <div class="form-opt">
+                         <input   id="contrasena1"  type="password" name="contrasena1" placeholder="Contraseña" autocomplete="on"/>
+                     </div>
+                     <div class="form-opt">
+                         <div class="g-recaptcha"
+                              data-sitekey="6LeVHhksAAAAALOkBO_iClvF8NvDsfwjHg8mIsdC"
+                              data-callback="onCaptchaSuccess"
+                              data-expired-callback="onCaptchaExpired">
+                         </div>
+                    </div>
+
+
+
+                    <div class="form-opt">
+                        <button name="ingresar" type="submit" id="btnIniciarSesion">	Iniciar sesión</button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!--================================================== -->
+<!-- nueva maqueta -->
+<script th:src="@{/js/bootstrap-colequalizer.js}" src="../static/js/bootstrap-colequalizer.js"></script>
+<script th:src="@{/js/col.js}" src="../static/js/col.js"></script>
+
+<!-- PACE LOADER - turn this on if you want ajax loading to show (caution: uses lots of memory on iDevices)-->
+<script th:src="@{/js/plugin/pace/pace.min.js}" src="../static/js/plugin/pace/pace.min.js"></script>
+
+<!-- Link to Google CDN's jQuery + jQueryUI; fall back to local -->
+<script th:src="@{/js/libs/jquery-3.2.1.min.js}" src="../static/js/libs/jquery-3.2.1.min.js"></script>
+
+<script th:src="@{/js/libs/jquery-ui.min.js}" src="../static/js/libs/jquery-ui.min.js"></script>
+
+<!-- IMPORTANT: APP CONFIG -->
+<script th:src="@{/js/app.config.js}" src="../static/js/app.config.js"></script>
+
+<!-- JS TOUCH : include this plugin for mobile drag / drop touch events
+<script th:src="@{/js/plugin/jquery-touch/jquery.ui.touch-punch.min.js}" src="../static/js/plugin/jquery-touch/jquery.ui.touch-punch.min.js"></script> -->
+
+
+<!-- JQUERY VALIDATE -->
+<script th:src="@{/js/plugin/jquery-validate/jquery.validate.min.js}" src="../static/js/plugin/jquery-validate/jquery.validate.min.js"></script>
+
+<!-- JQUERY MASKED INPUT -->
+<script th:src="@{/js/plugin/masked-input/jquery.maskedinput.min.js}" src="../static/js/plugin/masked-input/jquery.maskedinput.min.js"></script>
+
+<!-- RCAPTCHA DE GOOGLE -->
+<script src="https://www.google.com/recaptcha/api.js" async="async" defer="defer"></script>
+
+
+<!--[if IE 8]>
+
+<h1>Your browser is out of date, please update your browser by going to www.microsoft.com/download</h1>
+
+<![endif]-->
+
+<!-- MAIN APP JS FILE -->
+<script th:src="@{/js/app.min.js}" src="../static/js/app.min.js"></script>
+<script th:src="@{/js/bootstrap-5.1.3/js/bootstrap.bundle.min.js}" src="../static/js/bootstrap-5.1.3/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/plugin/bootstrapvalidator/bootstrapValidator0.5.2.min.js}" src="../static/js/plugin/bootstrapvalidator/bootstrapValidator0.5.2.min.js"></script>
+<script th:src="@{/js/plugin/sweetalert/sweetalert2.min.js}" src="../static/js/plugin/sweetalert/sweetalert2.min.js"></script>
+
+<th:block layout:fragment="scripts">
+    <script th:src="@{/js/pages/login.js}" src="../static/js/pages/login.js"></script>
+    <script th:src="@{/js/pages/comun.js}" src="../static/js/pages/comun.js"></script>
+    <script src="http://malsup.github.io/jquery.blockUI.js"></script>
+</th:block>
+
+<a id="contextPath" th:href="@{/}" class="hidden"></a>
+</body>
+
+</html>

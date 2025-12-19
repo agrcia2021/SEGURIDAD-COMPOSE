@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <div class="modal modal-dialog-scrollable" id="prestamoCronogramaModal" th:fragment="prestamoCronogramaModal"  data-bs-backdrop="static" aria-labelledby="modalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary">
+                    <h6 class="modal-title" id="modalLabel">
+                        <span style="font-size: 15px;color: white" id="prestamoCronogramaModalTitle"  title="Completar los campos del formulario"></span>
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+    
+                <div class="modal-body" style="padding:13px">
+                    <form id="prestamoCronogramaForm"
+                          method="post"
+                          role="form">
+                        <input id="hidUsuarioId" th:value="${#ctx.session.usuario.usuarioId}" hidden="none" />
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Código de Préstamo</span>
+                            <input type="text" class="form-control" id="codigoPrestamo" disabled>  
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Moneda</span>
+                            <select class="form-select" id="parametroIdTipoMoneda" disabled name="parametroIdTipoMoneda">
+                                <option value="">-SELECCIONAR-</option>                                               
+                            </select>
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Monto $</span>
+                            <input type="number" class="form-control" id="montoDolares" disabled>  
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Monto S/</span>
+                            <input type="number" class="form-control" id="montoSoles" disabled>  
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Nro. de Cuotas</span>
+                            <input type="number" step="1" class="form-control" id="numCuotas" name="numCuotas">
+                        </div>  
+                        
+                        <div class="form-group mb-3 form-check">  
+                            <input type="checkbox" class="form-check-input" id="aplicaInteres">  
+                            <label class="form-check-label" for="aplicaInteres">Aplica Interés %</label>  
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Interés Mensual (%)</span>
+                            <input type="number" step="0.1" pattern="^\d+(\.\d{1,2})?$" maxlength="12" class="form-control" id="interesMensual" name="interesMensual">
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Monto Total</span>
+                            <input type="number" class="form-control" id="montoTotal"  disabled>  
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Cuota a Pagar</span>
+                            <input type="number" class="form-control" id="cuotaPagar" disabled>  
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Fecha de Inicio de Pago</span>
+                        </div>
+                        <div class="row form-group mb-3">
+                            <div class="col">
+                                <label for="dia" class="form-label">Día</label>
+                                <input type="number" class="form-control" id="dia" name="dia">
+                            </div>
+                            <div class="col">  
+                                <label for="mes" class="form-label">Mes</label>  
+                                <input type="number" class="form-control" id="mes" name="mes">
+                            </div>
+                            <div class="col">
+                                <label for="anio" class="form-label">Año</label>
+                                <input type="number" class="form-control" id="anio" name="anio">
+                            </div>
+                        </div>
+                        <br>
+
+                        <div class="form-actions">
+                            <div class="row">
+                                <div class="row text-center">
+    
+                                    <div class="form-group col-md-6">
+                                            <button type="submit" id="btnGrabarCronograma" class="btn btn-outline-primary btn-lg">
+                                                <i class="fas fa-check"></i>&nbsp;ACEPTAR&nbsp;
+                                            </button>
+                                    </div>
+    
+                                    <div class="form-group col-md-6">
+                                            <button type="button" class="btn btn-outline-danger btn-lg" data-bs-dismiss="modal">
+                                                <i class="fas fa-backspace"></i>&nbsp;CANCELAR&nbsp;
+                                            </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+  
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</html>

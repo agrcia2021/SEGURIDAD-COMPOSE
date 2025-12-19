@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="layout/main">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuota de Préstamo</title>
+    <style>
+        .toggle.ios,
+        .toggle-on.ios,
+        .toggle-off.ios {
+            border-radius: 20rem;
+        }
+        .toggle.ios .toggle-handle {
+            border-radius: 20rem;
+        }
+    </style>
+</head>
+<body>
+
+<div layout:fragment="content">
+    <div id="ribbon">
+                <span class="ribbon-button-alignment">
+                    <span id="refresh" class="btn btn-ribbon">
+                        <i class="fas fa-money-bill"></i>
+                    </span>
+                </span>
+        <ol class="breadcrumb">
+            <li>Pr&eacute;stamos</li>
+        </ol>
+        <h4>
+            <a class="btn btn-danger" id="regresarBtn"><span class=".glyphicon .glyphicon-arrow-left"><i class="fas fa fa-reply-all"></i></span> Regresar</a>
+        </h4>
+    </div>
+
+    <br>
+    <div id="content">
+        <div class="row">
+            <article class="col-sm-12">
+                <!-- Titulo -->
+                <div class="col-xs-10 col-sm-10 col-md-10">
+                    <h1 class="page-title txt-color-blueDark">
+                        <ion-icon name="cash-outline" style="font-size: 20px;"></ion-icon>
+                        PAGO DE CUOTAS / <span id="prestamoCodigoSpan" style="font-size: 20px;" class="page-title txt-color-black"></span>
+                    </h1>
+                    <hr class="solid">
+                </div>
+            </article>
+        </div>
+    </div>
+
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-sm-12 col-md-12 col-lg-12">
+                <form id="prestamoPagoCuotasForm"
+                      method="post"
+                      role="form"
+                      class="form-horizontal">
+
+                    <input id="hidUrlPrestamos"  th:value="*{urlPrestamos}"  hidden="none" />
+                    <input id="hidPrestamoId"   th:value="*{idPrestamo}" hidden="none" />
+                    <input id="hidPrestamoCodigo"   th:value="*{codigoPrestamo}" hidden="none" />
+
+                    <div class="alert alert-primary" id="success-alert-cabecera" role="alert">
+                        <span style="font-size: 17px; color: black; font-weight: bold; "  id="pagoCuotasTitle" ></span>
+                    </div>
+                    <br>
+
+                    <div class="alert alert-success" id="success-alert-listado" role="alert">
+                        <strong>Lista de Cuotas Generadas</strong>
+                    </div>
+
+                    <div class="widget-toolbar"  role="menu">
+                        <button id="btnDescargarEstadoCuenta" type="button"  onclick="verReporteEstadoCuenta()" class="btn btn-primary" data-bs-toggle="tooltip">
+                            <i class="fas fa-download"></i> Descargar Estado de Cuenta
+                        </button>
+                    </div>
+                    <br>
+
+
+                    <table id="pagoCuotasTable" th:fragment="pagoCuotasTable" class="table table-stripped table-bordered table-hover width-full">
+                    </table>
+
+                    <br>
+
+                    <!--                                <div class="widget-toolbar"  role="menu">-->
+                    <!--                                    <button id="descargarExc" class="btn" style="background-color: purple; color: white;" data-bs-toggle="tooltip">-->
+                    <!--                                        <i class="fas fa-download"></i> Descargar Excel-->
+                    <!--                                    </button>-->
+
+                    <!--                                    <button id="descargarPdf"  class="btn btn-outline-primary" data-bs-toggle="tooltip">-->
+                    <!--                                        <i class="fas fa-download"></i> Descargar PDF-->
+                    <!--                                    </button>-->
+                    <!--                                </div>-->
+                    <!--                                <br>-->
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Modales -->
+    <div th:replace="prestamoPagoCuotaForm :: prestamoPagoCuotaModal"></div>
+    <div th:replace="prestamoPagoCuotaFormVer :: prestamoPagoCuotaModalVer"></div>
+
+</div>
+<!-- end div primcipal -->
+
+<th:block layout:fragment="scripts">
+    <script th:src="@{/js/pages/prestamoPagoCuotas.js}" src="../static/js/pages/prestamoPagoCuotas.js"></script>
+    <script th:src="@{/js/pages/comun.js}" src="../static/js/pages/comun.js"></script>
+    <script src="http://malsup.github.io/jquery.blockUI.js"></script>
+</th:block>
+
+
+</body>
+</html>

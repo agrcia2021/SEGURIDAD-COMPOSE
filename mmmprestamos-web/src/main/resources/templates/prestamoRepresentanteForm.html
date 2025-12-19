@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <div class="modal modal-dialog-scrollable" id="prestamoRepresentanteModal" th:fragment="prestamoRepresentanteModal"  data-bs-backdrop="static" aria-labelledby="modalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary">
+                    <h6 class="modal-title" id="modalLabel">
+                        <span style="font-size: 15px; color: white;" id="prestamoRepresentanteModalTitle"  title="Completar los campos del formulario"></span>
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+    
+                <div class="modal-body" style="padding:13px">
+                    <form id="prestamoRepresentanteForm"
+                          method="post"
+                          role="form">
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Zona</span>
+                            <select class="form-select" id="zona" name="zona">
+                                <option value="">- SELECCIONAR -</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Iglesia</span>
+                            <select class="form-select" id="iglesia" name="iglesia">
+                                <option value="">- SELECCIONAR -</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Persona</span>
+                            <select class="form-select" id="persona" name="persona">
+                                <option value="">- SELECCIONAR -</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Teléfono</span>
+                            <input type="number" class="form-control" id="telefono" name="telefono" maxlength="12">
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Correo</span>
+                            <input type="email" class="form-control" id="correo" name="correo" maxlength="100">
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Fecha de Inicio</span>
+                            <input type="date" class="form-control" id="fechaInicio" name="fechaInicio">
+                        </div>
+
+                        <div class="form-group mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="esActual" name="esActual">
+                            <label class="form-check-label" for="esActual">Es Actual?</label>
+                        </div>
+
+                        <div id="divFechaFin">
+                            <div class="form-group input-group mb-3">
+                                <span class="input-group-text">Fecha de Fin</span>
+                                <input type="date" class="form-control" id="fechaFin" name="fechaFin">
+                            </div>
+                        </div>
+                    
+                        
+                        <br>
+
+                        <div class="form-actions">
+                            <div class="row">
+                                <div class="row text-center">
+    
+                                    <div class="form-group col-md-6">
+                                                <button type="submit" id="btnGrabar" class="btn btn-outline-primary btn-lg">
+                                                <i class="fas fa-check"></i>&nbsp;ACEPTAR&nbsp;
+                                            </button>
+                                    </div>
+    
+                                    <div class="form-group col-md-6">
+                                            <button type="button" class="btn btn-outline-danger btn-lg" data-bs-dismiss="modal">
+                                                <i class="fas fa-backspace"></i>&nbsp;CANCELAR&nbsp;
+                                            </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+  
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</html>

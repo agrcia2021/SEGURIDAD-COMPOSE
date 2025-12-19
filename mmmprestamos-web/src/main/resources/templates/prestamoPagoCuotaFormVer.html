@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<div class="modal modal-dialog-scrollable" id="prestamoPagoCuotaModalVer" th:fragment="prestamoPagoCuotaModalVer"  data-bs-backdrop="static" aria-labelledby="modalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary">
+                <h6 class="modal-title" id="modalLabel">
+                    <span style="font-size: 15px;color: white" id="prestamoPagoCuotaModalTitleVer"  title="Completar los campos del formulario">REGISTRAR PAGO DE CUOTA</span>
+                </h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body" style="padding:13px">
+                <form id="prestamoPagoCuotaFormVer"
+                      method="post"
+                      role="form">
+                    <input id="hidUsuarioId" th:value="${#ctx.session.usuario.usuarioId}" hidden="none" />
+
+
+                    <div class="form-group mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="pagoParcial" disabled>
+                        <label class="form-check-label" for="pagoParcial">Pago Parcial</label>
+                    </div>
+
+                    <div class="form-group input-group mb-3">
+                        <span class="input-group-text">Moneda</span>
+                        <input type="text" class="form-control" id="parametroIdTipoMoneda"  disabled>
+                    </div>
+
+                    <div class="form-group input-group mb-3">
+                        <span class="input-group-text">Monto</span>
+                        <input type="text" class="form-control" id="montoCuota"  disabled>
+                    </div>
+
+                    <div id="divMontoSolesCambio">
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Tipo de Cambio</span>
+                            <input type="number" class="form-control" id="tipoCambio" disabled>
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Monto S/</span>
+                            <input type="number" class="form-control" id="montoSoles" disabled>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group input-group mb-3">
+                        <span class="input-group-text">Fecha de Pago</span>
+                        <input type="text" class="form-control" id="fechaPago" name="fechaPago" disabled>
+                    </div>
+
+                    <div class="form-group input-group mb-3">
+                        <span class="input-group-text">Código de Operación</span>
+                        <input type="text" class="form-control" id="codigoOperacion" name="codigoOperacion" disabled>
+                    </div>
+
+                    <div class="form-group input-group mb-3">
+                        <span class="input-group-text">Banco</span>
+                        <input type="text" class="form-control" id="banco" name="banco" disabled>
+                    </div>
+
+                    <div class="form-group input-group mb-3">
+                        <span class="input-group-text">Nro de Cuenta</span>
+                        <input type="text" class="form-control" id="cuentaBancaria" name="cuentaBancaria" disabled>
+                    </div>
+
+                    <div id="adjuntoDiv">
+                        <div class="form-group">
+                            <label class="col-md-3 control-label" style="color: #0E70CA">Archivo Adjunto</label>
+                            <div class="col-md-7 col-xs-12 inputContainer">
+                                <input id="archivo" type="file" name="archivo" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="row text-center">
+
+                                <div class="form-group col-md-6">
+                                    <button type="submit" id="btnGrabar" disabled class="btn btn-outline-primary btn-lg">
+                                        <i class="fas fa-check"></i>&nbsp;ACEPTAR&nbsp;
+                                    </button>
+                                </div>
+
+                                <div class="form-group col-md-6">
+                                    <button type="button" class="btn btn-outline-danger btn-lg" data-bs-dismiss="modal">
+                                        <i class="fas fa-backspace"></i>&nbsp;CANCELAR&nbsp;
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</html>

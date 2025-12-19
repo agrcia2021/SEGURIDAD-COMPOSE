@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<div class="modal modal-dialog-scrollable" id="entidadModal" th:fragment="entidadModal"  data-bs-backdrop="static" aria-labelledby="modalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary">
+                <h6 class="modal-title" id="modalLabel">
+                    <span style="font-size: 15px;" id="entidadModalTitle"  title="Completar los campos del formulario"></span>
+                </h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body" style="padding:13px">
+                <form id="entidadForm"
+                      method="post"
+                      role="form"
+                      class="form-horizontal">
+                    <input type="hidden" id="hidId"/>
+
+                    <fieldset>
+                        <legend style="font-size: 14px;color: #0E70CA">DATOS GENERALES</legend>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text" id="inputGroup-sizing-default">RUC</span>
+                            <input  id="ruc" name="ruc" type="text" maxlength="11" class="form-control text-uppercase" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Raz&oacute;n Social</span>
+                            <input id="razonSocial"  name="razonSocial" type="text" class="form-control text-uppercase" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Nombre Comercial </span>
+                            <input id="nombreComercial"  name="nombreComercial" type="text" class="form-control text-uppercase" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Actividad Econ&oacute;mica</span>
+                            <select class="form-select" id="actividadEconomicaId" name="actividadEconomicaId">
+                            </select>
+                        </div>
+
+                    </fieldset>
+                    <br>
+                    <fieldset>
+                        <legend style="font-size: 14px;color: #0E70CA">DATOS DE UBICACION</legend>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text"> Direcci&oacute;n </span>
+                            <input id="direccion"  name="direccion" type="text" class="form-control text-uppercase" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Departamento</span>
+                            <select class="form-select" id="departamentoId" name="departamentoId">
+                            </select>
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Provincia</span>
+                            <select class="form-select" id="provinciaId" name="provinciaId">
+                                <option value="">- SELECCIONAR -</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Distrito</span>
+                            <select class="form-select" id="distritoId" name="distritoId">
+                                <option value="">- SELECCIONAR -</option>
+                            </select>
+                        </div>
+                    </fieldset>
+
+                    <br>
+
+                    <fieldset>
+                        <legend style="font-size: 14px;color: #0E70CA">REPRESENTANTE LEGAL</legend>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text"> Nombres y Apellidos</span>
+                            <input id="repLegalNombres"  name="repLegalNombres" type="text" class="form-control text-uppercase" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Tipo de documento</span>
+                            <select class="form-select" id="repLegalTipDocId" name="repLegalTipDocId">
+                            </select>
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text"> N&uacute;mero de Documento</span>
+                            <input id="repLegalNumDoc"  name="repLegalNumDoc" type="text" class="form-control text-uppercase" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text"> Correo Electr&oacute;nico</span>
+                            <input id="repLegalCorreo"  name="repLegalCorreo" type="email" class="form-control" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text"> Celular</span>
+                            <input id="repLegalCelular"  name="repLegalCelular" type="text" class="form-control text-uppercase" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
+                        </div>
+                    </fieldset>
+
+                    <br>
+
+                    <fieldset>
+                        <legend style="font-size: 14px;color: #0E70CA">PERSONA DE CONTACTO</legend>
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Nombres y Apellidos </span>
+                            <input id="personaContactoNombres"  name="personaContactoNombres" type="text" class="form-control text-uppercase" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Celular</span>
+                            <input id="personaContactoCelular"  name="personaContactoCelular" type="text" class="form-control text-uppercase" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default">
+                        </div>
+
+                    </fieldset>
+
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="row text-center">
+
+                                <div class="form-group col-md-6">
+                                        <button type="submit" class="btn btn-outline-primary btn-lg">
+                                            <i class="fas fa-check"></i>&nbsp;ACEPTAR&nbsp;
+                                        </button>
+                                </div>
+
+                                <div class="form-group col-md-6">
+                                        <button type="button" class="btn btn-outline-danger btn-lg" data-bs-dismiss="modal">
+                                            <i class="fas fa-backspace"></i>&nbsp;CANCELAR&nbsp;
+                                        </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="layout/main">
+
+<head>
+    <title>REPORTES</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+    <div id="ribbon">
+        <div class="col-xs-18 col-sm-12 col-md-12">
+            <h1 class="page-title txt-color-blueDark">
+                <i class="fa-fw fa fa-file"></i>
+                REPORTE
+                <span>&gt; DE CUOTAS  PRÉSTAMO </span>
+            </h1>
+        </div>
+
+        <h4>
+            <a class="btn btn-primary btn-xs" id="regresarBtn"><span class=".glyphicon .glyphicon-arrow-left"><i class="fas fa fa-reply-all"></i></span> Regresar</a>
+        </h4>
+    </div>
+
+    <div id="content">
+        <section id="widget-grid" >
+
+            <form id="reporteVerForm"
+                  method="post"
+                  role="form"
+                  class="form-horizontal">
+                <fieldset>
+                    <div class="form-group">
+                        <input id="hidIdPrestamo" hidden="none" th:field="*{idPrestamo}"/>
+                    </div>
+                    <div class="form-group bottom" hidden="none">
+                        <button type="button" class="btn btn-primary btn-sm" id="filButtonBuscar">
+                            <i class="fas fa-search"></i> Generar
+                        </button>
+                    </div>
+                </fieldset>
+            </form>
+
+            <div id="div-well" class="well hide">
+                <div id="div-reporte"  style="width: auto;height: 200%"></div>
+            </div>
+
+        </section>
+    </div>
+
+</div>
+
+<th:block layout:fragment="styles">
+</th:block>
+
+<th:block layout:fragment="scripts">
+    <script th:src="@{/js/pages/reporteVer.js}" src="../static/js/pages/reporteVer.js"></script>
+    <script th:inline="javascript">
+        var reportePrestamo = new ReportePrestamo(/*[[@{/}]]*/'');
+        reportePrestamo.init();
+    </script>
+</th:block>
+
+</body>
+</html>

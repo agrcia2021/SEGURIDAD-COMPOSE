@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<header id="header" th:fragment="header">
+	<div id="logo-group">
+
+		<!-- PLACE YOUR LOGO HERE -->
+		<div id="logo" style="margin-top:-9px;width:200px;">
+				<h5 class="semi-bold">
+					<a th:href="@{/inicio}" class="txt-color-white" style="text-decoration: none;">
+<!--						<ion-icon name="clipboard-outline" style="font-size: 32px;"></ion-icon>-->
+<!--						<th:block th:text="${moduloNombre}" th:remove="tag"></th:block>-->
+						<ion-icon name="checkbox-outline"></ion-icon>
+						<br>
+						<span style="font-size: 15px">MMMPRESTAMOS</span>
+					</a>
+				</h5>
+		</div>
+		<!-- END LOGO PLACEHOLDER -->
+
+	</div>
+	<!-- end projects dropdown -->
+
+	<!-- pulled right: nav area -->
+	<div class="pull-right">
+		
+		<!-- collapse menu button -->
+		<div id="hide-menu" class="btn-header pull-right">
+			<span> <a href="javascript:void(0);" data-action="toggleMenu" title="Collapse Menu"><i class="fas fa-bars"></i></a> </span>
+		</div>
+		<!-- end collapse menu -->
+		
+		<!-- logout button -->
+		<div id="logout" class="btn-header transparent pull-right">
+			<span> 
+				<a href="/mmmprestamos/exit" id="userLogout" title="Cerrar sesi&oacute;n">
+					<i class="fas fa-sign-out-alt"></i>
+				</a> 
+			</span>
+		</div>
+		<!-- end logout button -->
+
+		<!-- search mobile button (this is hidden till mobile view port) -->
+		<div id="search-mobile" class="btn-header transparent pull-right hide">
+			<span> <a href="javascript:void(0)" title="Search"><i class="fa fa-search"></i></a> </span>
+		</div>
+		<!-- end search mobile button -->
+
+
+		<!-- fullscreen button -->
+		<div id="fullscreen" class="btn-header transparent pull-right">
+			<span> <a href="javascript:void(0);" data-action="launchFullscreen" title="Full Screen"><i class="fas fa-arrows-alt"></i></a> </span>
+		</div>
+		<!-- end fullscreen button -->
+
+	</div>
+	<!-- end pulled right: nav area -->
+
+</header>
+
+</html>

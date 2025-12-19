@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="layout/main">
+
+<head>
+    <title>Mantenimiento</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+    <div id="ribbon">
+		<span class="ribbon-button-alignment">
+			<span id="refresh" class="btn btn-ribbon">
+				<i class="fas fa-sync-alt"></i>
+			</span>
+		</span>
+        <ol class="breadcrumb">
+            <li>Mantenimiento</li>
+        </ol>
+    </div>
+
+    <div id="content">
+        <div class="row">
+            <article class="col-sm-12">
+                <!-- Titulo -->
+                <div class="col-xs-12 col-sm-6 col-md-6">
+                    <h1 class="page-title txt-color-red">
+                        <ion-icon name="construct-outline" style="font-size: 36px;"></ion-icon>
+                        Mantenimiento
+                    </h1>
+                </div>
+
+            </article>
+        </div>
+
+
+        <!-- Contenido -->
+        <div class="row">
+            <article class="col-sm-12">
+                <div id="wid-id-0"
+                     class="jarviswidget jarviswidget-color-teal"
+                     data-widget-editbutton="false"
+                     data-widget-colorbutton="false"
+                     data-widget-deletebutton="false"
+                     data-widget-fullscreenbutton="false"
+                     data-widget-togglebutton="false">
+                    <header>
+                        <span class="widget-icon"> <i class="fa fa-filter"></i> </span>
+                        <h2> Filtros de b&uacute;squeda</h2>
+
+                    </header>
+
+                    <!-- Contenido -->
+
+                    <div>
+                        <div class="jarviswidget-editbox">
+                        </div>
+                        <div class="widget-body no-padding">
+                            <div class="widget-body-toolbar">
+
+                                <form id="mantenimientoFiltrosForm" class="form-inline">
+                                    <input id="hidUsuarioNombres" th:value="${#ctx.session.usuario.nombres + ' ' + #ctx.session.usuario.apellidos }" hidden="none" />
+                                    <input id="hidUsuarioCodigo" th:value="${#ctx.session.usuario.codigo}" hidden="none" />
+                                    <input id="hidUsuarioId" th:value="${#ctx.session.usuario.usuarioId}" hidden="none" />
+                                    <input id="hidUrlPrestamos"  th:value="*{urlPrestamosMs}"  hidden="none" />
+                                    <fieldset>
+                                        <div class="row">
+
+                                            <div class="form-group col-md-3">
+                                                <label for="filTipoUsuario">Tipo de Usuario</label>
+                                                <select class="form-select" id="filTipoUsuario" name="filTipoUsuario">
+                                                    <option value="">- SELECCIONAR -</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="form-group col-md-3">
+                                                <label for="filTipoCliente">Tipo de Cliente</label>
+                                                <select class="form-select" id="filTipoCliente" name="filTipoCliente">
+                                                    <option value="">- SELECCIONAR -</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="form-group col-md-3">
+                                                <label style="color: #0E70CA">Usuario</label>
+                                                <input id="filUsuario" name="filUsuario" type="text"
+                                                        maxlength="30" class="form-control input-sm text-uppercase" >
+                                                </input>
+                                            </div>
+
+
+                                            <div class="form-group bottom col-md-3">
+                                                <label for="btnBuscar" style="color: white">Buscar Usuarios..............................................</label>
+                                                <button type="button" class="btn btn-primary btn-lg" id="btnBuscar" data-bs-toggle="tooltip" title="Buscar Prestamos">
+                                                    <i class="fas fa-search"></i> Buscar
+                                                </button>
+                                            </div>
+
+                                        </div>
+
+                                    </fieldset>
+
+                                </form>
+
+                            </div>
+
+                            <br>
+                            <br>
+
+                            <div class="widget-toolbar"  role="menu">
+                                <button id="agregarUsuario"  class="btn btn-success" data-bs-toggle="tooltip" title="Agregar Usuario">
+                                    <i class="fas fa-plus"></i> Agregar
+                                </button>
+                            </div>
+
+                            <br>
+                            <br>
+                            <div class="alert alert-success" id="success-alert-listado" role="alert">
+                                <strong>Usuarios Registrados </strong>
+                            </div>
+
+                            <table id="usuariosTable" th:fragment="usuariosTable" class="table table-stripped table-bordered table-hover width-full">
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </article>
+        </div>
+
+    </div>
+    <!-- Modales -->
+    <div th:replace="usuarioForm :: usuarioModal"></div>
+
+</div>
+
+<th:block layout:fragment="styles">
+</th:block>
+
+<th:block layout:fragment="scripts">
+    <script th:src="@{/js/pages/mantenimiento.js}" src="../static/js/pages/mantenimiento.js"></script>
+    <script th:src="@{/js/pages/comun.js}" src="../static/js/pages/comun.js"></script>
+    <script src="http://malsup.github.io/jquery.blockUI.js"></script>
+</th:block>
+
+</body>
+</html>

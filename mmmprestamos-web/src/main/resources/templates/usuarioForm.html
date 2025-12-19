@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<div class="modal modal-dialog-scrollable" id="usuarioModal" th:fragment="usuarioModal" data-bs-backdrop="static" aria-labelledby="modalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h6 class="modal-title" id="modalLabel">
+
+                    <span style="font-size: 15px;color: white" id="usuarioModalTitle"  title="Completar los campos del formulario"></span>
+                </h6>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+
+            <div class="modal-body p-3">
+                <form id="usuarioForm" method="post"
+                      role="form"
+                      class="form-horizontal">
+                    <input type="hidden" id="hidId" name="id"/>
+
+                    <fieldset>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Tipo de Usuario</span>
+                            <select class="form-select" id="tipoUsuario" name="tipoUsuario">
+                                <option value="">- SELECCIONAR -</option>
+                            </select>
+                        </div>
+
+                        <div id="divTipoCliente">
+                            <div class="form-group input-group mb-3">
+                                <span class="input-group-text">Tipo de Cliente</span>
+                                <select class="form-select" id="tipoCliente" name="tipoCliente">
+                                    <option value="">- SELECCIONAR -</option>
+                                </select>
+                            </div>
+                        </div>
+
+
+                        <div id="divNombres">
+
+                            <div class="form-group input-group mb-3">
+                                <span class="input-group-text">Nombres</span>
+                                <input type="text" id="nombres" name="nombres" placeholder="NOMBRES" class="form-control text-uppercase" >
+                            </div>
+
+                            <div class="form-group input-group mb-3">
+                                <span class="input-group-text">Apellidos</span>
+                                <input type="text" id="apellidos" name="apellidos" placeholder="APELLIDOS" class="form-control text-uppercase" >
+                            </div>
+
+                        </div>
+
+                        <div id="divZona">
+                            <div class="form-group input-group mb-3">
+                                <span class="input-group-text">Zona</span>
+                                <select class="form-select" id="zona" name="zona">
+                                    <option value="">- SELECCIONAR -</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group input-group mb-3">
+                                <span class="input-group-text">Iglesia</span>
+                                <select class="form-select" id="iglesia" name="iglesia">
+                                    <option value="">- SELECCIONAR -</option>
+                                </select>
+                            </div>
+                        </div>    
+                        
+                         <div id="divPersona">
+                            <div class="form-group input-group mb-3">
+                                <span class="input-group-text">Persona</span>
+                                <select class="form-select" id="persona" name="persona">
+                                    <option value="">- SELECCIONAR -</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Usuario</span>
+                            <input type="text" id="usuario" name="usuario" class="form-control text-uppercase" >
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                            <span class="input-group-text">Contraseña</span>
+                            <input type="password" id="contrasena" name="contrasena" class="form-control">
+                            <button class="btn btn-primary btn-xs"  id="btnHabPass" onclick="habilitarPassword(true)" data-bs-toggle="tooltip" title="Modificar"><i class="fas fa-pencil-alt"></i></button>
+                            <button class="btn btn-danger btn-xs" id="btnCanPass" onclick="habilitarPassword(false)" data-bs-toggle="tooltip" title="Cancelar"><i class="fas fa-times"></i></button>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="activo">
+                            <label class="form-check-label" for="activo">Activo</label>
+                        </div>
+
+                        <div class="form-group input-group mb-3">
+                        <label for="comentarios" class="form-label">Comentarios</label>
+                            <textarea id="comentarios" name="comentarios" class="form-control text-uppercase" rows="3"></textarea>
+                        </div>
+
+                    </fieldset>
+
+                    <div class="form-actions text-center">
+                        <button type="submit" class="btn btn-outline-primary btn-lg me-2">
+                            <i class="fas fa-check"></i> ACEPTAR
+                        </button>
+                        <button type="button" class="btn btn-outline-danger btn-lg" data-bs-dismiss="modal">
+                            <i class="fas fa-times"></i> CANCELAR
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</html>
